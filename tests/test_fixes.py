@@ -66,6 +66,26 @@ def test_next_step_hints_only_name_things_in_sight():
 def test_hints_do_not_change_what_a_call_does():
     for seed in (1, 4, 9):
         path = solve(make_room(seed))
-        for variant in ("v1", "v2", "v3"):
+        for variant in ("v1", "v2", "v3", "v4"):
             r = play(seed, variant, chat=scripted(path))
             assert r["escaped"] and r["tool_calls"] == len(path) and r["wasted_calls"] == 0
+
+
+def test_notebook_speaks_only_on_a_repeat_and_only_about_things_in_sight():
+    room = make_room(1)
+    hidden = [t.name for t in room.things.values() if t.inside]
+    look = ("look_around", {})
+    first, second = play(1, "v4", max_calls=2, chat=scripted([look, look]))["steps"]
+    assert "Not tried yet" not in first["result"]
+    assert second["effect"] == "repeat" and "Not tried yet" in second["result"]
+    assert not any(name in second["result"] for name in hidden)
+
+
+def test_notebook_does_not_reveal_which_containers_are_locked():
+    """Before the agent has found out, a locked container is listed like any other."""
+    room = make_room(1)
+    locked = [t.name for t in room.things.values() if t.kind == "container" and not t.inside and (t.lock_key or t.lock_code)]
+    assert locked
+    look = ("look_around", {})
+    told = play(1, "v4", max_calls=2, chat=scripted([look, look]))["steps"][1]["result"]
+    assert all(f"open the {name}" in told for name in locked)

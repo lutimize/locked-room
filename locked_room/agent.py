@@ -35,6 +35,7 @@ VARIANTS = {
     "v1": frozenset(),
     "v2": frozenset({"one_call", "keep_going"}),
     "v3": frozenset({"one_call", "keep_going", "next_step"}),
+    "v4": frozenset({"one_call", "keep_going", "next_step", "notebook"}),
 }
 STILL_LOCKED = "Nobody is here to answer. The door is still closed. Make the next tool call."
 DESCRIPTIONS = {t["function"]["name"]: t["function"]["description"] for t in TOOLS}
@@ -61,6 +62,24 @@ def next_step(room: Room, state: State, name: str, args: dict, out: Outcome) -> 
     if name == "use_key" and out.text.startswith("You do not carry") and room.visible(state, str(args.get("key"))):
         return " It is in sight: take it first."
     return ""
+
+
+def untried(room: Room, state: State, heard: set) -> list:
+    """Things in sight the agent has not tried yet, from its own history. Says nothing it was not already told."""
+    todo = []
+    for name, t in room.things.items():
+        if not room.visible(state, name) or name in state.inventory:
+            continue
+        if t.kind in ("container", "door"):
+            if name not in state.opened and not any(h.startswith(f"The {name} is locked") for h in heard):
+                todo.append(f"open the {name}")
+        elif t.kind == "cover" and name not in state.opened:
+            todo.append(f"examine the {name}")
+        elif t.kind == "note" and t.code not in state.codes:
+            todo.append(f"examine the {name}")
+        elif t.kind == "key":
+            todo.append(f"take the {name}")
+    return sorted(todo)
 
 
 def effect_of(before: State, out: Outcome, steps_before: int, steps_after: int, heard: set) -> str:
@@ -126,19 +145,25 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
                         out = replace(out, text=out.text + next_step(room, state, name, args, out))
                     after = distance(room, out.state)
                     effect = effect_of(state, out, before, after, heard)
+                    answer = out.text
+                    if "notebook" in fixes and effect == "repeat":
+                        todo = untried(room, state, heard)
+                        answer += " You did this before and nothing has changed."
+                        if todo:
+                            answer += f" Not tried yet: {', '.join(todo)}."
                     span.set_attributes({
-                        "gen_ai.tool.call.result": out.text,
+                        "gen_ai.tool.call.result": answer,
                         "room.steps_left_before": before,
                         "room.steps_left": after,
                         "room.effect": effect,
                         # tokens the model spent to ask for this call; several calls in one reply share the bill
                         "room.tokens_for_call": spent // len(calls),
                     })
-                steps.append({"turn": turn, "tool": name, "args": raw, "result": out.text, "effect": effect,
+                steps.append({"turn": turn, "tool": name, "args": raw, "result": answer, "effect": effect,
                               "steps_left": after, "tokens": spent // len(calls)})
                 heard.add(out.text)
                 state = out.state
-                messages.append({"role": "tool", "tool_call_id": call["id"], "content": out.text})
+                messages.append({"role": "tool", "tool_call_id": call["id"], "content": answer})
                 if state.escaped:
                     break
             if state.escaped:
