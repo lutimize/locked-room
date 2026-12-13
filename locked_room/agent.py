@@ -4,6 +4,7 @@ from __future__ import annotations
 import inspect
 import json
 import time
+from dataclasses import replace
 
 from . import model, tracing
 from .solver import distance
@@ -28,6 +29,14 @@ TOOLS = [
     _tool("use_key", "Unlock something with a key you carry.", key="Name of the key", target="What to unlock"),
     _tool("enter_code", "Type a 4-digit code on a keypad.", target="What to unlock", code="The 4 digits"),
 ]
+
+# Each variant adds one group of fixes, so each group can be measured on its own. Reasons: README, "What the traces showed".
+VARIANTS = {
+    "v1": frozenset(),
+    "v2": frozenset({"one_call", "keep_going"}),
+    "v3": frozenset({"one_call", "keep_going", "next_step"}),
+}
+STILL_LOCKED = "Nobody is here to answer. The door is still closed. Make the next tool call."
 DESCRIPTIONS = {t["function"]["name"]: t["function"]["description"] for t in TOOLS}
 
 
@@ -40,6 +49,18 @@ def act(room: Room, state: State, name: str, args: dict) -> Outcome:
     if sorted(args) != sorted(wanted):
         return Outcome(state, f"{name} needs exactly these arguments: {', '.join(wanted) or 'none'}.", False)
     return fn(state, **{k: str(v) for k, v in args.items()})
+
+
+def next_step(room: Room, state: State, name: str, args: dict, out: Outcome) -> str:
+    """What the agent can already know but the bare answer leaves out. Uses only things in sight, never the solver."""
+    if out.text.endswith("is closed but not locked."):
+        return " You can open it."
+    if not out.ok and "You see no '" in out.text:
+        seen = sorted(n for n in room.things if room.visible(state, n))
+        return f" Use one of these exact names: {', '.join(seen)}."
+    if name == "use_key" and out.text.startswith("You do not carry") and room.visible(state, str(args.get("key"))):
+        return " It is in sight: take it first."
+    return ""
 
 
 def effect_of(before: State, out: Outcome, steps_before: int, steps_after: int, heard: set) -> str:
@@ -56,6 +77,7 @@ def effect_of(before: State, out: Outcome, steps_before: int, steps_after: int, 
 def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, chat=model.chat,
          run_id: str = "local") -> dict:
     room, state = make_room(seed), State()
+    fixes = VARIANTS[variant]
     best = distance(room, state)
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": GOAL}]
     heard: set = set()
@@ -70,7 +92,7 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
         for turn in range(1, max_calls + 1):
             with tracing.chat_span(model.MODEL, SYSTEM, messages, TOOLS, {**common, "room.turn": turn}) as span:
                 try:
-                    reply = chat(messages, TOOLS, seed=trial)
+                    reply = chat(messages, TOOLS, seed=trial, one_call="one_call" in fixes)
                 except model.ModelError as e:
                     tracing.fail(span, "ModelError", str(e))
                     ended, last_reply = "model error", str(e)
@@ -82,6 +104,9 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
             messages.append(reply["message"])
             calls = reply["message"].get("tool_calls") or []
             if not calls:
+                if "keep_going" in fixes:
+                    messages.append({"role": "user", "content": STILL_LOCKED})
+                    continue
                 ended = "stopped calling tools"
                 break
 
@@ -92,9 +117,13 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
                     args = json.loads(raw or "{}")
                 except ValueError:
                     args = {}
+                    if "one_call" in fixes:  # a cut-off call must not stay in the history: the server rejects it
+                        call["function"]["arguments"] = "{}"
                 before = distance(room, state)
                 with tracing.tool_span(name, DESCRIPTIONS.get(name, ""), raw, {**common, "room.turn": turn}) as span:
                     out = act(room, state, name, args)
+                    if "next_step" in fixes:
+                        out = replace(out, text=out.text + next_step(room, state, name, args, out))
                     after = distance(room, out.state)
                     effect = effect_of(state, out, before, after, heard)
                     span.set_attributes({

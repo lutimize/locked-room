@@ -19,7 +19,7 @@ def scripted(calls):
     """A fake model that asks for the given (tool, arguments) calls one by one, then just talks."""
     todo = iter(calls)
 
-    def chat(messages, tools, seed):
+    def chat(messages, tools, seed, one_call=False):
         call = next(todo, None)
         message = {"role": "assistant", "content": "" if call else "I give up."}
         if call:
@@ -82,7 +82,7 @@ def test_a_stuck_run_is_an_error_and_says_how_far_the_door_was(sentry):
 
 
 def test_a_model_server_error_lands_on_the_chat_span(sentry):
-    def broken(messages, tools, seed):
+    def broken(messages, tools, seed, one_call=False):
         raise model.ModelError("HTTP 500: nope")
     result = play(1, chat=broken)
     assert result["ended"] == "model error"

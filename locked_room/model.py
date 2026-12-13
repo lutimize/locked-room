@@ -14,9 +14,11 @@ class ModelError(Exception):
     """The model server refused or failed the request. Carries the server's own words."""
 
 
-def chat(messages: list, tools: list, seed: int, max_tokens: int = 200) -> dict:
+def chat(messages: list, tools: list, seed: int, one_call: bool = False, max_tokens: int = 200) -> dict:
     body = {"model": MODEL, "messages": messages, "tools": tools, "temperature": 0.2, "seed": seed,
             "max_tokens": max_tokens, "cache_prompt": True}
+    if one_call:
+        body["parallel_tool_calls"] = False
     req = urllib.request.Request(BASE_URL + "/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     try:
@@ -27,7 +29,8 @@ def chat(messages: list, tools: list, seed: int, max_tokens: int = 200) -> dict:
     choice, usage = data["choices"][0], data["usage"]
     message = {"role": "assistant", "content": choice["message"].get("content") or ""}
     if choice["message"].get("tool_calls"):
-        message["tool_calls"] = choice["message"]["tool_calls"]
+        calls = choice["message"]["tool_calls"]
+        message["tool_calls"] = calls[:1] if one_call else calls
     return {
         "model": MODEL,
         "message": message,
