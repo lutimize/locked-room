@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import statistics
 import uuid
@@ -16,6 +17,15 @@ from locked_room import tracing
 from locked_room.agent import play
 
 RELEASE = "locked-room@0.1.0"
+
+
+def load_env(path: pathlib.Path) -> None:
+    """KEY=value lines from a local .env file. Real environment variables win."""
+    if path.exists():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            key, eq, value = line.partition("=")
+            if eq and not key.lstrip().startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
 def summary(runs: list) -> dict:
@@ -43,6 +53,7 @@ def main() -> None:
     p.add_argument("--show", action="store_true")
     a = p.parse_args()
     lo, _, hi = a.seeds.partition("-")
+    load_env(pathlib.Path(__file__).with_name(".env"))
     traced = tracing.init(f"{RELEASE}+{a.variant}")
     run_id = uuid.uuid4().hex[:6]
     print(f"tracing: {'on' if traced else 'off (no SENTRY_DSN)'}  run {run_id}", flush=True)

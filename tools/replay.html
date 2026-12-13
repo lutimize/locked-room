@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked Room replay</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f6;--panel:#fcfcfd;--ink:#17191c;--soft:#565c64;--line:#d5d8dc;--accent:#b93c0a;--on-accent:#fcfcfd}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--panel:#1b1d20;--ink:#eceef0;--soft:#a3a9b1;--line:#363a40;--accent:#ff9055;--on-accent:#17191c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 24px 32px}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0}
+h2{font-size:15px;margin:0 0 10px}
+p{margin:0}
+.lead{color:var(--soft);margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:16px 0}
+label{display:grid;gap:3px;font-size:13px;color:var(--soft)}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;height:38px;padding:0 12px}
+button{cursor:pointer;min-width:74px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slide{flex:1 1 220px}
+input[type=range]{width:100%;height:38px;margin:0;accent-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.wide{grid-column:1/-1}
+.sum{font-size:17px;font-weight:600}
+.chart{position:relative;margin-top:8px}
+svg{display:block;width:100%;height:190px}
+svg text{fill:var(--soft);font:12px "Segoe UI",system-ui,sans-serif}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 9px;font-size:13px;max-width:280px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--soft);font-size:13px;margin-top:6px}
+.key svg{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.things{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.thing{border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:118px}
+.thing b{display:block;font-weight:600}
+.thing span{color:var(--soft);font-size:13px}
+.thing.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.thing .things{margin-top:8px}
+.now-call{margin-bottom:14px;min-height:74px}
+code{font:14px/1.5 "Cascadia Mono",Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+ol{list-style:none;margin:0;padding:0;height:400px;overflow:auto}
+ol button{all:unset;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;width:100%;box-sizing:border-box;padding:5px 8px;cursor:pointer;border-radius:6px}
+ol button:hover{background:var(--bg)}
+ol button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ol button[aria-current=true]{background:var(--ink);color:var(--bg)}
+ol i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+ol em{font-style:normal;font-size:13px;color:var(--soft)}
+ol em.bad{color:var(--accent);font-weight:600}
+[aria-current=true] i,[aria-current=true] em,[aria-current=true] em.bad{color:inherit}
+@media (max-width:767px){main{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}ol{height:300px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Locked Room replay</h1>
+<p class="lead">A 3B model tries to get out of a room. The line shows how many tool calls it still needs at best.</p>
+<div class="bar">
+  <label>Room<select id="room"></select></label>
+  <label>Agent version<select id="ver"></select></label>
+  <label class="slide"><span id="pos"></span><input id="at" type="range" min="0" value="0"></label>
+  <button id="play" class="main" type="button">Play</button>
+</div>
+<div class="grid">
+  <section class="panel wide">
+    <p class="sum" id="sum"></p>
+    <div class="chart"><svg id="chart" role="img"></svg><div class="tip" id="tip" hidden></div></div>
+    <div class="key">
+      <span><svg viewBox="0 0 14 14"><path d="M0 7H14" stroke="var(--ink)" stroke-width="2"/></svg>Calls left to the door</span>
+      <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="var(--accent)"/></svg>Repeat: an answer it already had</span>
+      <span><svg viewBox="0 0 14 14"><path d="M3 3L11 11M11 3L3 11" stroke="var(--accent)" stroke-width="2.4"/></svg>Refused by the room</span>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>What the agent can see</h2>
+    <div class="now-call" aria-live="polite"><code id="call"></code><p id="answer"></p></div>
+    <div class="things" id="things"></div>
+  </section>
+  <section class="panel"><h2>Tool calls</h2><ol id="log"></ol></section>
+</div>
+</main>
+<script>
+const RUNS = /*RUNS*/[];
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const NS = "http://www.w3.org/2000/svg";
+const draw = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+let run, at = 0, timer = 0, views = [];
+
+const callText = s => s[0] + "(" + s[1].map(a => JSON.stringify(a)).join(", ") + ")";
+const uniq = key => [...new Set(RUNS.map(r => r[key]))].sort((a, b) => a > b ? 1 : -1);
+
+function load() {
+  stop();
+  run = RUNS.find(r => r.room == $("room").value && r.v == $("ver").value);
+  views = [run.start];
+  for (const s of run.steps) views.push(s[6] || views[views.length - 1]);
+  $("at").max = run.steps.length;
+  const wasted = run.steps.filter(s => s[3] == "repeat" || s[3] == "refused").length;
+  const left = run.steps.length ? run.steps[run.steps.length - 1][4] : run.best;
+  $("sum").textContent = (run.out ? "Escaped" : "Stuck " + left + " calls from the door (" + run.ended + ")") +
+    ". " + run.steps.length + " tool calls, " + wasted + " wasted, shortest path " + run.best + ", " + run.tokens.toLocaleString("en-US") + " tokens.";
+  $("log").replaceChildren(...run.steps.map((s, i) => {
+    const li = el("li"), b = el("button");
+    b.type = "button";
+    b.append(el("i", i + 1), el("code", callText(s)), el("em", s[3], s[3] == "repeat" || s[3] == "refused" ? "bad" : ""));
+    b.onclick = () => { stop(); go(i + 1); };
+    li.append(b);
+    return li;
+  }));
+  go(0);
+}
+
+function chart() {
+  const svg = $("chart"), w = svg.clientWidth, h = 190, L = 26, R = 12, T = 12, B = 26;
+  const n = Math.max(run.steps.length, 1), top = Math.max(run.best, ...run.steps.map(s => s[4]));
+  const x = i => L + (w - L - R) * i / n, y = v => T + (h - T - B) * (1 - v / top);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("aria-label", "Calls left to the door after each tool call. The same data is in the Tool calls list.");
+  const parts = [];
+  for (const v of [0, top]) parts.push(draw("path", {d: `M${L} ${y(v)}H${w - R}`, stroke: "var(--line)"}), draw("text", {x: L - 8, y: y(v) + 4, "text-anchor": "end"}, v));
+  parts.push(draw("text", {x: L, y: h - 6}, "start"), draw("text", {x: w - R, y: h - 6, "text-anchor": "end"}, "call " + run.steps.length));
+  let d = `M${x(0)} ${y(run.best)}`;
+  run.steps.forEach((s, i) => d += `H${x(i + 1)}V${y(s[4])}`);
+  parts.push(draw("path", {d, fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-linejoin": "round"}));
+  parts.push(draw("path", {d: `M${x(at)} ${T}V${h - B}`, stroke: "var(--soft)"}));
+  run.steps.forEach((s, i) => {
+    const cx = x(i + 1), cy = y(s[4]);
+    if (s[3] == "repeat") parts.push(draw("circle", {cx, cy, r: 4.5, fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2, "paint-order": "stroke"}));
+    if (s[3] == "refused") parts.push(draw("path", {d: `M${cx - 4} ${cy - 4}l8 8m0 -8l-8 8`, stroke: "var(--accent)", "stroke-width": 2.4}));
+  });
+  svg.replaceChildren(...parts);
+  svg.at = e => Math.max(0, Math.min(run.steps.length, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (w - L - R) * n)));
+  svg.x = x;
+}
+
+function thing(t, all, now) {
+  const box = el("div", null, "thing" + (now.includes(t[0]) ? " now" : ""));
+  box.append(el("b", t[0]));
+  if (t[2]) box.append(el("span", t[2]));
+  const inside = all.filter(o => o[1] == t[0] && o[2] != "carried");
+  if (inside.length) { const g = el("div", null, "things"); g.append(...inside.map(o => thing(o, all, now))); box.append(g); }
+  return box;
+}
+
+function go(i) {
+  at = i;
+  const s = run.steps[i - 1], all = views[i], now = s ? s[1] : [];
+  $("at").value = i;
+  $("pos").textContent = i ? "Call " + i + " of " + run.steps.length : "Before the first call";
+  $("call").textContent = s ? callText(s) : "";
+  $("answer").textContent = s ? s[2] : "The run has not started.";
+  if (i == run.steps.length && run.ended == "stopped calling tools") $("answer").textContent += " Then the agent stopped and said: " + run.said;
+  const carried = all.filter(t => t[2] == "carried");
+  $("things").replaceChildren(...all.filter(t => !t[1] && t[2] != "carried").map(t => thing(t, all, now)), ...carried.map(t => thing(t, [], now)));
+  for (const b of $("log").querySelectorAll("button")) b.removeAttribute("aria-current");
+  const b = $("log").children[i - 1];
+  if (b) {
+    b.firstChild.setAttribute("aria-current", "true");
+    const list = $("log");  // scroll the list only, never the page
+    const top = b.offsetTop - list.offsetTop;
+    if (top < list.scrollTop || top + b.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 2;
+  } else $("log").scrollTop = 0;
+  chart();
+}
+
+function stop() { clearInterval(timer); timer = 0; $("play").textContent = "Play"; }
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (at >= run.steps.length) go(0);
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { if (at >= run.steps.length) return stop(); go(at + 1); if (at >= run.steps.length) stop(); }, 700);
+};
+$("at").oninput = () => { stop(); go(+$("at").value); };
+$("chart").onpointermove = e => {
+  const i = $("chart").at(e), s = run.steps[i - 1], tip = $("tip");
+  if (!s) return tip.hidden = true;
+  tip.hidden = false;
+  tip.textContent = "Call " + i + ", " + s[3] + ": " + callText(s) + ". " + s[4] + " left, " + s[5].toLocaleString("en-US") + " tokens.";
+  tip.style.left = Math.max(0, Math.min($("chart").x(i) + 10, $("chart").clientWidth - tip.offsetWidth)) + "px";
+};
+$("chart").onpointerleave = () => $("tip").hidden = true;
+$("chart").onclick = e => { stop(); go($("chart").at(e)); };
+
+$("room").append(...uniq("room").map(v => new Option("Room " + v, v)));
+$("ver").append(...uniq("v").map(v => new Option(v, v)));
+const want = new URLSearchParams(location.hash.slice(1));
+if (RUNS.some(r => r.room == want.get("room"))) $("room").value = want.get("room");
+if (RUNS.some(r => r.v == want.get("v"))) $("ver").value = want.get("v");
+$("room").onchange = $("ver").onchange = load;
+addEventListener("resize", chart);
+load();
+if (want.get("call")) go(Math.min(+want.get("call") || 0, run.steps.length));
+</script>
+</body>
+</html>
