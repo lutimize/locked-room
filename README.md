@@ -62,7 +62,37 @@ check that they do not name hidden things.
 
 ### Results
 
-<!-- RESULTS -->
+First measurement, 14 December 2026, one game per room. `steps closed` is how much of the shortest path was covered.
+
+**30 held-out rooms (seeds 101-130)**, not looked at while fixing:
+
+| variant | escaped | steps closed | quit talking | server error | call limit | wasted calls | wasted tokens | tokens | tokens per escape |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | 14/30 | 51% | 6 | 1 | 9 | 53% | 54% | 843,322 | 60,237 |
+| v4 | 16/30 | 72% | 0 | 0 | 14 | 33% | 39% | 978,395 | 61,149 |
+
+Room by room, v4 against v1:
+
+```
+escaped: better in 6 rooms, worse in 4, same in 20; p = 0.754
+steps left: better in 12 rooms, worse in 6, same in 12; p = 0.238
+share of wasted calls: better in 18 rooms, worse in 10, same in 2; p = 0.185
+```
+
+In this sample v4 had no early stops and no server errors, got closer to the door, and wasted a smaller share of its
+calls. But with one game per room **none of these differences is clear of luck**, and v4 does not escape measurably more often.
+More games per room are needed before any claim of improvement. v2 and v3 have not been measured on these rooms yet.
+
+**20 development rooms (seeds 1-20)**, the ones the fixes were made on, so these numbers flatter the fixes:
+
+| variant | escaped | steps closed | quit talking | server error | call limit | wasted calls | wasted tokens | tokens | tokens per escape |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | 6/20 | 34% | 6 | 2 | 6 | 72% | 63% | 543,263 | 90,543 |
+| v2 | 6/20 | 44% | 0 | 0 | 14 | 57% | 62% | 739,748 | 123,291 |
+| v3 | 9/20 | 64% | 0 | 0 | 11 | 41% | 48% | 728,829 | 80,981 |
+| v4 | 10/20 | 66% | 0 | 0 | 10 | 39% | 46% | 677,209 | 67,720 |
+
+The saved runs are in [results](results). `python tools/paired.py A.json B.json` prints the room by room comparison.
 
 ## Run it
 
@@ -79,7 +109,13 @@ Download a [llama.cpp build](https://github.com/ggml-org/llama.cpp/releases) (b1
 llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_M.gguf --host 127.0.0.1 --port 8097 -c 16384 -np 1 -t 8 --jinja
 python run.py --seeds 4 --variant v4 --show                 # watch one room
 python run.py --seeds 101-130 --variant v4 --save results/v4.json
-python compare.py results/v1.json results/v2.json results/v3.json results/v4.json
+python compare.py results/v1.json results/v4.json
+```
+
+[docs/index.html](docs/index.html) replays the development rooms call by call. Open it in a browser, or rebuild it:
+
+```bash
+python tools/build_replay.py results/dev_v1.json results/dev_v2.json results/dev_v3.json results/dev_v4.json
 ```
 
 Tracing is off until `SENTRY_DSN` is set, in the environment or in a local `.env` file (see `.env.example`). The agent

@@ -1,0 +1,6399 @@
+{
+ "summary": {
+  "runs": 20,
+  "escaped": 9,
+  "tool_calls": 658,
+  "wasted_calls": 272,
+  "tokens": 728829,
+  "wasted_tokens": 349762,
+  "median_seconds": 56.3,
+  "ended": {
+   "call limit": 11,
+   "escaped": 9
+  }
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 7,
+   "steps_left": 0,
+   "model_calls": 24,
+   "tool_calls": 24,
+   "wasted_calls": 7,
+   "wasted_tokens": 5937,
+   "tokens": {
+    "input": 20307,
+    "output": 389,
+    "cached": 19920
+   },
+   "seconds": 45.91,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: jewelry box, suitcase, door, wicker basket, filing cabinet, wall calendar, brass key. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 576
+    },
+    {
+     "turn": 4,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 609
+    },
+    {
+     "turn": 5,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 636
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 658
+    },
+    {
+     "turn": 7,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: jewelry box, suitcase, door, wicker basket, filing cabinet, wall calendar. You carry: brass key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 684
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 732
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 759
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 778
+    },
+    {
+     "turn": 11,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: silver key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 805
+    },
+    {
+     "turn": 12,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"brass key\"}",
+     "result": "You do not carry a 'silver key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 839
+    },
+    {
+     "turn": 13,
+     "tool": "take",
+     "args": "{\"item\": \"silver key\"}",
+     "result": "You take the silver key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 872
+    },
+    {
+     "turn": 14,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"brass key\"}",
+     "result": "The brass key has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 901
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 927
+    },
+    {
+     "turn": 16,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 956
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 981
+    },
+    {
+     "turn": 18,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"wicker basket\"}",
+     "result": "Click. The wicker basket is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1017
+    },
+    {
+     "turn": 19,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: torn photo.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1044
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: torn photo.",
+     "effect": "repeat",
+     "steps_left": 3,
+     "tokens": 1071
+    },
+    {
+     "turn": 21,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"1920\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 1155
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"torn photo\"}",
+     "result": "The torn photo has four digits on it: 9123.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1183
+    },
+    {
+     "turn": 23,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"9123\"}",
+     "result": "Beep. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1220
+    },
+    {
+     "turn": 24,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1244
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "380d1fabbc4249369f0f8845d77b9d99"
+  },
+  {
+   "seed": 2,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 7,
+   "steps_left": 0,
+   "model_calls": 20,
+   "tool_calls": 20,
+   "wasted_calls": 2,
+   "wasted_tokens": 1767,
+   "tokens": {
+    "input": 15474,
+    "output": 260,
+    "cached": 15139
+   },
+   "seconds": 31.67,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, rug, jewelry box, wall safe, stack of books, flowerpot, oak chest. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 547
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 574
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 606
+    },
+    {
+     "turn": 5,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 633
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"spoon\"}",
+     "result": "Just a spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 657
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 675
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 702
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 729
+    },
+    {
+     "turn": 10,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 756
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"keypad on jewelry box\"}",
+     "result": "You see no 'keypad on jewelry box' here. Use one of these exact names: door, flowerpot, jewelry box, oak chest, rug, spoon, stack of books, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 783
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"rug\"}",
+     "result": "You look behind and under the rug. You find: business card.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 837
+    },
+    {
+     "turn": 13,
+     "tool": "take",
+     "args": "{\"item\": \"business card\"}",
+     "result": "You take the business card.",
+     "effect": "explore",
+     "steps_left": 6,
+     "tokens": 864
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"business card\"}",
+     "result": "The business card has four digits on it: 6893.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 884
+    },
+    {
+     "turn": 15,
+     "tool": "enter_code",
+     "args": "{\"target\": \"jewelry box\", \"code\": \"6893\"}",
+     "result": "Beep. The jewelry box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 924
+    },
+    {
+     "turn": 16,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: brass key.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 952
+    },
+    {
+     "turn": 17,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 984
+    },
+    {
+     "turn": 18,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1017
+    },
+    {
+     "turn": 19,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "Click. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1044
+    },
+    {
+     "turn": 20,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1067
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "fd6f536930fa4f1f89cab6fccf0e2379"
+  },
+  {
+   "seed": 3,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 7,
+   "steps_left": 5,
+   "model_calls": 40,
+   "tool_calls": 40,
+   "wasted_calls": 23,
+   "wasted_tokens": 26408,
+   "tokens": {
+    "input": 41689,
+    "output": 551,
+    "cached": 41058
+   },
+   "seconds": 70.25,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, wicker basket, tin box, stack of books, brass key, oak chest, tool box. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 551
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 569
+    },
+    {
+     "turn": 4,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 601
+    },
+    {
+     "turn": 5,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 634
+    },
+    {
+     "turn": 6,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "The brass key does not fit the door.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 661
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 685
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 704
+    },
+    {
+     "turn": 9,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: rusty key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 731
+    },
+    {
+     "turn": 10,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 764
+    },
+    {
+     "turn": 11,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 797
+    },
+    {
+     "turn": 12,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "The rusty key does not fit the door.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 825
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 850
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass box\"}",
+     "result": "You see no 'brass box' here. Use one of these exact names: brass key, door, oak chest, rusty key, stack of books, tin box, tool box, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 870
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 928
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 956
+    },
+    {
+     "turn": 17,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"tin box\"}",
+     "result": "The brass key does not fit the tin box.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 991
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1015
+    },
+    {
+     "turn": 19,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: pencil.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1042
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1066
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1085
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1111
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1136
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1156
+    },
+    {
+     "turn": 25,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1185
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1211
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1237
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1262
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1280
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1306
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1327
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1346
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1371
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1399
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1426
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1446
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"door lock\"}",
+     "result": "You see no 'door lock' here. Use one of these exact names: brass key, door, oak chest, pencil, rusty key, stack of books, tin box, tool box, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1471
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1530
+    },
+    {
+     "turn": 39,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, wicker basket, tin box, stack of books, oak chest, tool box. You carry: brass key, rusty key.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1582
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1634
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "609150b6714546058beac4199dfbc767"
+  },
+  {
+   "seed": 4,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 7,
+   "steps_left": 0,
+   "model_calls": 25,
+   "tool_calls": 25,
+   "wasted_calls": 5,
+   "wasted_tokens": 3812,
+   "tokens": {
+    "input": 21027,
+    "output": 312,
+    "cached": 20623
+   },
+   "seconds": 38.2,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, filing cabinet, tool box, jewelry box, wall calendar, stack of books, cushion, medicine cabinet. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 576
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 608
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 636
+    },
+    {
+     "turn": 6,
+     "tool": "take",
+     "args": "{\"item\": \"tool box\"}",
+     "result": "You cannot carry the tool box.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 663
+    },
+    {
+     "turn": 7,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, filing cabinet, tool box, jewelry box, wall calendar, stack of books, cushion, medicine cabinet. You carry: nothing.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 679
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 731
+    },
+    {
+     "turn": 9,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 758
+    },
+    {
+     "turn": 10,
+     "tool": "take",
+     "args": "{\"item\": \"teacup\"}",
+     "result": "You take the teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 784
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 805
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 831
+    },
+    {
+     "turn": 13,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 860
+    },
+    {
+     "turn": 14,
+     "tool": "take",
+     "args": "{\"item\": \"spoon\"}",
+     "result": "You take the spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 883
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 902
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 929
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. You find: sticky note.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 957
+    },
+    {
+     "turn": 18,
+     "tool": "take",
+     "args": "{\"item\": \"sticky note\"}",
+     "result": "You take the sticky note.",
+     "effect": "explore",
+     "steps_left": 6,
+     "tokens": 985
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"sticky note\"}",
+     "result": "The sticky note has four digits on it: 9972.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1006
+    },
+    {
+     "turn": 20,
+     "tool": "enter_code",
+     "args": "{\"target\": \"filing cabinet\", \"code\": \"9972\"}",
+     "result": "Beep. The filing cabinet is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1045
+    },
+    {
+     "turn": 21,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: iron key.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1072
+    },
+    {
+     "turn": 22,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'iron key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 1103
+    },
+    {
+     "turn": 23,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1134
+    },
+    {
+     "turn": 24,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "Click. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1160
+    },
+    {
+     "turn": 25,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1183
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "ec2d51881e0c48acb98c9725ebd34fa5"
+  },
+  {
+   "seed": 5,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 13,
+   "steps_left": 8,
+   "model_calls": 40,
+   "tool_calls": 40,
+   "wasted_calls": 19,
+   "wasted_tokens": 24601,
+   "tokens": {
+    "input": 43808,
+    "output": 574,
+    "cached": 43132
+   },
+   "seconds": 77.52,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: tin box, wall calendar, door, jewelry box, small key, wall safe, filing cabinet, rug, medicine cabinet, suitcase. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"small key\"}",
+     "result": "Just a small key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 556
+    },
+    {
+     "turn": 3,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'small key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 581
+    },
+    {
+     "turn": 4,
+     "tool": "take",
+     "args": "{\"item\": \"small key\"}",
+     "result": "You take the small key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 612
+    },
+    {
+     "turn": 5,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 638
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 661
+    },
+    {
+     "turn": 7,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 688
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 714
+    },
+    {
+     "turn": 9,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: postcard.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 743
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 3976.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 768
+    },
+    {
+     "turn": 11,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"3976\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 805
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 832
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 859
+    },
+    {
+     "turn": 14,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"medicine cabinet\"}",
+     "result": "The small key does not fit the medicine cabinet.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 893
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 918
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 944
+    },
+    {
+     "turn": 17,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: tin box, wall calendar, door, jewelry box, wall safe, filing cabinet, rug, medicine cabinet, suitcase. You carry: small key.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 971
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"rug\"}",
+     "result": "You look behind and under the rug. Nothing there.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1025
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1051
+    },
+    {
+     "turn": 20,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1079
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase keypad\"}",
+     "result": "You see no 'suitcase keypad' here. Use one of these exact names: door, filing cabinet, jewelry box, medicine cabinet, postcard, rug, small key, suitcase, tin box, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1105
+    },
+    {
+     "turn": 22,
+     "tool": "enter_code",
+     "args": "{\"target\": \"suitcase\", \"code\": \"3976\"}",
+     "result": "Beep. The suitcase is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 10,
+     "tokens": 1177
+    },
+    {
+     "turn": 23,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: rusty key.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 1203
+    },
+    {
+     "turn": 24,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"medicine cabinet\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 9,
+     "tokens": 1238
+    },
+    {
+     "turn": 25,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 1271
+    },
+    {
+     "turn": 26,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"medicine cabinet\"}",
+     "result": "The rusty key does not fit the medicine cabinet.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1301
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1327
+    },
+    {
+     "turn": 28,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"filing cabinet\"}",
+     "result": "The small key does not fit the filing cabinet.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1361
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1385
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: postcard.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1413
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 3976.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1438
+    },
+    {
+     "turn": 32,
+     "tool": "enter_code",
+     "args": "{\"target\": \"filing cabinet\", \"code\": \"3976\"}",
+     "result": "The filing cabinet has no keypad to unlock.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1477
+    },
+    {
+     "turn": 33,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1501
+    },
+    {
+     "turn": 34,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"filing cabinet\"}",
+     "result": "The small key does not fit the filing cabinet.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1535
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 1558
+    },
+    {
+     "turn": 36,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"3976\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1597
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1625
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 1652
+    },
+    {
+     "turn": 39,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1679
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1702
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "6111b68cbf874dd0bf7878bc726641ac"
+  },
+  {
+   "seed": 6,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 13,
+   "steps_left": 11,
+   "model_calls": 40,
+   "tool_calls": 38,
+   "wasted_calls": 19,
+   "wasted_tokens": 24342,
+   "tokens": {
+    "input": 44566,
+    "output": 583,
+    "cached": 43781
+   },
+   "seconds": 79.41,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: filing cabinet, tool box, door, medicine cabinet, wicker basket, suitcase, oil painting, small key, wall calendar, wall safe. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"small key\"}",
+     "result": "Just a small key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 558
+    },
+    {
+     "turn": 3,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'small key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 583
+    },
+    {
+     "turn": 4,
+     "tool": "take",
+     "args": "{\"item\": \"small key\"}",
+     "result": "You take the small key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 614
+    },
+    {
+     "turn": 5,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 640
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 663
+    },
+    {
+     "turn": 7,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: brass key.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 690
+    },
+    {
+     "turn": 8,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 12,
+     "tokens": 722
+    },
+    {
+     "turn": 9,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 755
+    },
+    {
+     "turn": 10,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 782
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 804
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 835
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 861
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 894
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: chess piece.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 922
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 948
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"file in the filing cabinet\"}",
+     "result": "You see no 'file in the filing cabinet' here. Use one of these exact names: brass key, chess piece, door, filing cabinet, medicine cabinet, oil painting, small key, suitcase, tool box, wall calendar, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 970
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1040
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1067
+    },
+    {
+     "turn": 20,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1096
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1121
+    },
+    {
+     "turn": 22,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"suitcase\"}",
+     "result": "The small key does not fit the suitcase.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1154
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box keypad\"}",
+     "result": "You see no 'tool box keypad' here. Use one of these exact names: brass key, chess piece, door, filing cabinet, medicine cabinet, oil painting, small key, spoon, suitcase, tool box, wall calendar, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1180
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1250
+    },
+    {
+     "turn": 25,
+     "tool": "examine",
+     "args": "{\"thing\": \"spoon\"}",
+     "result": "Just a spoon.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1282
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1300
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"door keypad\"}",
+     "result": "You see no 'door keypad' here. Use one of these exact names: brass key, chess piece, door, filing cabinet, medicine cabinet, oil painting, small key, spoon, suitcase, tool box, wall calendar, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1327
+    },
+    {
+     "turn": 28,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"1234\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1404
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1432
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1486
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1555
+    },
+    {
+     "turn": 34,
+     "tool": "take",
+     "args": "{\"item\": \"chess piece\"}",
+     "result": "You take the chess piece.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1574
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1595
+    },
+    {
+     "turn": 36,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: filing cabinet, tool box, door, medicine cabinet, wicker basket, suitcase, oil painting, wall calendar, wall safe. You carry: brass key, chess piece, small key.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1609
+    },
+    {
+     "turn": 37,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"chess piece\"}",
+     "result": "The chess piece has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1681
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"chess piece\"}",
+     "result": "Just a chess piece.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1706
+    },
+    {
+     "turn": 39,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: filing cabinet, tool box, door, medicine cabinet, wicker basket, suitcase, oil painting, wall calendar, wall safe. You carry: brass key, chess piece, small key.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1755
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box keypad\"}",
+     "result": "You see no 'tool box keypad' here. Use one of these exact names: brass key, chess piece, door, filing cabinet, medicine cabinet, oil painting, small key, spoon, suitcase, tool box, wall calendar, wall safe, wicker basket.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1820
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "10878d714d9442548e0f8108dc91c82f"
+  },
+  {
+   "seed": 7,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 10,
+   "steps_left": 0,
+   "model_calls": 24,
+   "tool_calls": 24,
+   "wasted_calls": 3,
+   "wasted_tokens": 2530,
+   "tokens": {
+    "input": 20552,
+    "output": 364,
+    "cached": 20165
+   },
+   "seconds": 43.61,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: wall calendar, door, tool box, silver key, tin box, suitcase, medicine cabinet, wall safe, flowerpot. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 553
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 584
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: pencil.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 611
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 635
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 653
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"silver key\"}",
+     "result": "Just a silver key.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 686
+    },
+    {
+     "turn": 8,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"tool box\"}",
+     "result": "You do not carry a 'silver key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 10,
+     "tokens": 744
+    },
+    {
+     "turn": 9,
+     "tool": "take",
+     "args": "{\"item\": \"silver key\"}",
+     "result": "You take the silver key.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 777
+    },
+    {
+     "turn": 10,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"tool box\"}",
+     "result": "The tool box has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 10,
+     "tokens": 805
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 830
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 863
+    },
+    {
+     "turn": 13,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 891
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. You find: postcard.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 915
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 4078.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 944
+    },
+    {
+     "turn": 16,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"4078\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 981
+    },
+    {
+     "turn": 17,
+     "tool": "enter_code",
+     "args": "{\"target\": \"tool box\", \"code\": \"4078\"}",
+     "result": "Beep. The tool box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1017
+    },
+    {
+     "turn": 18,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: torn photo.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1043
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"torn photo\"}",
+     "result": "The torn photo has four digits on it: 3961.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1069
+    },
+    {
+     "turn": 20,
+     "tool": "enter_code",
+     "args": "{\"target\": \"tin box\", \"code\": \"3961\"}",
+     "result": "Beep. The tin box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1108
+    },
+    {
+     "turn": 21,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: receipt.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1135
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 6054.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1159
+    },
+    {
+     "turn": 23,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"6054\"}",
+     "result": "Beep. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1195
+    },
+    {
+     "turn": 24,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1219
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "3fa0c81f072244e49eaeaff72f3db7cb"
+  },
+  {
+   "seed": 8,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 7,
+   "steps_left": 3,
+   "model_calls": 40,
+   "tool_calls": 31,
+   "wasted_calls": 15,
+   "wasted_tokens": 22176,
+   "tokens": {
+    "input": 47146,
+    "output": 765,
+    "cached": 46369
+   },
+   "seconds": 74.16,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: wall safe, flowerpot, wall calendar, jewelry box, door, suitcase. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 590
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: pencil.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 617
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 687
+    },
+    {
+     "turn": 7,
+     "tool": "take",
+     "args": "{\"item\": \"pencil\"}",
+     "result": "You take the pencil.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 704
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 761
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. You find: rusty key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 787
+    },
+    {
+     "turn": 11,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 817
+    },
+    {
+     "turn": 12,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 845
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 924
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 952
+    },
+    {
+     "turn": 16,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 981
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1008
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1085
+    },
+    {
+     "turn": 20,
+     "tool": "take",
+     "args": "{\"item\": \"pencil\"}",
+     "result": "You already carry the pencil.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1115
+    },
+    {
+     "turn": 22,
+     "tool": "use_key",
+     "args": "{\"key\": \"pencil\", \"target\": \"keypad\"}",
+     "result": "You see no 'keypad' here. Use one of these exact names: door, flowerpot, jewelry box, pencil, rusty key, suitcase, teacup, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1187
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"keypad\"}",
+     "result": "You see no 'keypad' here. Use one of these exact names: door, flowerpot, jewelry box, pencil, rusty key, suitcase, teacup, wall calendar, wall safe.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1244
+    },
+    {
+     "turn": 24,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1299
+    },
+    {
+     "turn": 25,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"0000\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1338
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1365
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1462
+    },
+    {
+     "turn": 29,
+     "tool": "take",
+     "args": "{\"item\": \"pencil\"}",
+     "result": "You already carry the pencil.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1487
+    },
+    {
+     "turn": 30,
+     "tool": "use_key",
+     "args": "{\"key\": \"pencil\", \"target\": \"wall calendar\"}",
+     "result": "The wall calendar has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1514
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil tip\"}",
+     "result": "You see no 'pencil tip' here. Use one of these exact names: door, flowerpot, jewelry box, pencil, rusty key, suitcase, teacup, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1647
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil eraser\"}",
+     "result": "You see no 'pencil eraser' here. Use one of these exact names: door, flowerpot, jewelry box, pencil, rusty key, suitcase, teacup, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1707
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1766
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1850
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase lock\"}",
+     "result": "You see no 'suitcase lock' here. Use one of these exact names: door, flowerpot, jewelry box, pencil, rusty key, suitcase, teacup, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1877
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1935
+    },
+    {
+     "turn": 39,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"suitcase\"}",
+     "result": "Click. The suitcase is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1969
+    },
+    {
+     "turn": 40,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: receipt.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1994
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "d30cc591e07245cfb4b0237fac2b1bda"
+  },
+  {
+   "seed": 9,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 10,
+   "steps_left": 0,
+   "model_calls": 40,
+   "tool_calls": 40,
+   "wasted_calls": 17,
+   "wasted_tokens": 20801,
+   "tokens": {
+    "input": 43826,
+    "output": 552,
+    "cached": 43084
+   },
+   "seconds": 57.26,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: stack of books, filing cabinet, wall safe, oil painting, suitcase, cushion, door, jewelry box. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 581
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 608
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 634
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 667
+    },
+    {
+     "turn": 7,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 695
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 722
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 743
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 770
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 803
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. You find: receipt.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 830
+    },
+    {
+     "turn": 13,
+     "tool": "take",
+     "args": "{\"item\": \"receipt\"}",
+     "result": "You take the receipt.",
+     "effect": "explore",
+     "steps_left": 9,
+     "tokens": 856
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 4268.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 875
+    },
+    {
+     "turn": 15,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"4268\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 911
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box keypad\"}",
+     "result": "You see no 'jewelry box keypad' here. Use one of these exact names: cushion, door, filing cabinet, jewelry box, oil painting, receipt, stack of books, suitcase, teacup, wall safe.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 942
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 1006
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1032
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1060
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1087
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1107
+    },
+    {
+     "turn": 22,
+     "tool": "use_key",
+     "args": "{\"key\": \"receipt\", \"target\": \"jewelry box\"}",
+     "result": "The jewelry box has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1140
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: teacup.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1165
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase keypad\"}",
+     "result": "You see no 'suitcase keypad' here. Use one of these exact names: cushion, door, filing cabinet, jewelry box, oil painting, receipt, stack of books, suitcase, teacup, wall safe.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1193
+    },
+    {
+     "turn": 25,
+     "tool": "take",
+     "args": "{\"item\": \"suitcase\"}",
+     "result": "You cannot carry the suitcase.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1253
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1274
+    },
+    {
+     "turn": 27,
+     "tool": "use_key",
+     "args": "{\"key\": \"suitcase\", \"target\": \"jewelry box\"}",
+     "result": "You do not carry a 'suitcase'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1315
+    },
+    {
+     "turn": 28,
+     "tool": "take",
+     "args": "{\"item\": \"suitcase\"}",
+     "result": "You cannot carry the suitcase.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1346
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1366
+    },
+    {
+     "turn": 30,
+     "tool": "enter_code",
+     "args": "{\"target\": \"suitcase\", \"code\": \"4268\"}",
+     "result": "Beep. The suitcase is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1406
+    },
+    {
+     "turn": 31,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: postcard.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1432
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 7496.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1457
+    },
+    {
+     "turn": 33,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"7496\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1494
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box keypad\"}",
+     "result": "You see no 'jewelry box keypad' here. Use one of these exact names: cushion, door, filing cabinet, jewelry box, oil painting, postcard, receipt, stack of books, suitcase, teacup, wall safe.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1525
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 7496.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1591
+    },
+    {
+     "turn": 36,
+     "tool": "enter_code",
+     "args": "{\"target\": \"jewelry box\", \"code\": \"7496\"}",
+     "result": "Beep. The jewelry box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1631
+    },
+    {
+     "turn": 37,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: torn photo.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1659
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"torn photo\"}",
+     "result": "The torn photo has four digits on it: 5370.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1685
+    },
+    {
+     "turn": 39,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"5370\"}",
+     "result": "Beep. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1722
+    },
+    {
+     "turn": 40,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1746
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "1383004a95014709b9a6fd1e8415ad87"
+  },
+  {
+   "seed": 10,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 13,
+   "steps_left": 11,
+   "model_calls": 40,
+   "tool_calls": 39,
+   "wasted_calls": 18,
+   "wasted_tokens": 23952,
+   "tokens": {
+    "input": 43764,
+    "output": 545,
+    "cached": 42877
+   },
+   "seconds": 73.22,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: oil painting, filing cabinet, medicine cabinet, wall safe, stack of books, door, suitcase, silver key, flowerpot, tin box, tool box. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 560
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 591
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 618
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 642
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"silver key\"}",
+     "result": "Just a silver key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 669
+    },
+    {
+     "turn": 7,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"tool box\"}",
+     "result": "You do not carry a 'silver key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 696
+    },
+    {
+     "turn": 8,
+     "tool": "take",
+     "args": "{\"item\": \"silver key\"}",
+     "result": "You take the silver key.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 729
+    },
+    {
+     "turn": 9,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"tool box\"}",
+     "result": "The silver key does not fit the tool box.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 757
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 782
+    },
+    {
+     "turn": 11,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: ball of string.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 810
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 837
+    },
+    {
+     "turn": 13,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"filing cabinet\"}",
+     "result": "The silver key does not fit the filing cabinet.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 872
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 897
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 925
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 950
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 977
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. You find: postcard.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 1004
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 5962.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 1033
+    },
+    {
+     "turn": 20,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"5962\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1070
+    },
+    {
+     "turn": 21,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: oil painting, filing cabinet, medicine cabinet, wall safe, stack of books, door, suitcase, flowerpot, tin box, tool box. You carry: silver key.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1092
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1152
+    },
+    {
+     "turn": 23,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"tool box\"}",
+     "result": "The silver key does not fit the tool box.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1186
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1210
+    },
+    {
+     "turn": 25,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1243
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1270
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: spoon.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1298
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"spoon\"}",
+     "result": "Just a spoon.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1322
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: ball of string.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1341
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"ball of string\"}",
+     "result": "Just a ball of string.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1368
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1425
+    },
+    {
+     "turn": 33,
+     "tool": "take",
+     "args": "{\"item\": \"spoon\"}",
+     "result": "You take the spoon.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1450
+    },
+    {
+     "turn": 34,
+     "tool": "use_key",
+     "args": "{\"key\": \"silver key\", \"target\": \"filing cabinet\"}",
+     "result": "The silver key does not fit the filing cabinet.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1478
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet door\"}",
+     "result": "You see no 'filing cabinet door' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1504
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet lock\"}",
+     "result": "You see no 'filing cabinet lock' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1580
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet drawer\"}",
+     "result": "You see no 'filing cabinet drawer' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1656
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet side\"}",
+     "result": "You see no 'filing cabinet side' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1732
+    },
+    {
+     "turn": 39,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet corner\"}",
+     "result": "You see no 'filing cabinet corner' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1808
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet edge\"}",
+     "result": "You see no 'filing cabinet edge' here. Use one of these exact names: ball of string, door, filing cabinet, flowerpot, medicine cabinet, oil painting, postcard, silver key, spoon, stack of books, suitcase, tin box, tool box, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1884
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "e3acea2030424108bdc845ea4a986c3d"
+  },
+  {
+   "seed": 11,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 10,
+   "steps_left": 5,
+   "model_calls": 40,
+   "tool_calls": 39,
+   "wasted_calls": 17,
+   "wasted_tokens": 23766,
+   "tokens": {
+    "input": 46132,
+    "output": 916,
+    "cached": 45392
+   },
+   "seconds": 106.64,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: filing cabinet, oak chest, tool box, oil painting, wicker basket, tin box, door, wall safe. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 551
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 582
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 609
+    },
+    {
+     "turn": 5,
+     "tool": "take",
+     "args": "{\"item\": \"tin box\"}",
+     "result": "You cannot carry the tin box.",
+     "effect": "refused",
+     "steps_left": 10,
+     "tokens": 637
+    },
+    {
+     "turn": 6,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: dead battery.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 658
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 683
+    },
+    {
+     "turn": 8,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: pencil.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 710
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 734
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 753
+    },
+    {
+     "turn": 11,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: brass key.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 781
+    },
+    {
+     "turn": 12,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"wall safe\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 9,
+     "tokens": 814
+    },
+    {
+     "turn": 13,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 847
+    },
+    {
+     "turn": 14,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"wall safe\"}",
+     "result": "Click. The wall safe is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 875
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: rusty key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 900
+    },
+    {
+     "turn": 16,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 933
+    },
+    {
+     "turn": 17,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 966
+    },
+    {
+     "turn": 18,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "The door has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 994
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"door keypad\"}",
+     "result": "You see no 'door keypad' here. Use one of these exact names: brass key, dead battery, door, filing cabinet, oak chest, oil painting, pencil, rusty key, tin box, tool box, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1018
+    },
+    {
+     "turn": 20,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door keypad\", \"code\": \"\"}",
+     "result": "You see no 'door keypad' here. Use one of these exact names: brass key, dead battery, door, filing cabinet, oak chest, oil painting, pencil, rusty key, tin box, tool box, wall safe, wicker basket.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1091
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"door keypad\"}",
+     "result": "You see no 'door keypad' here. Use one of these exact names: brass key, dead battery, door, filing cabinet, oak chest, oil painting, pencil, rusty key, tin box, tool box, wall safe, wicker basket.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1159
+    },
+    {
+     "turn": 22,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1224
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1287
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1307
+    },
+    {
+     "turn": 25,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1328
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1354
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1373
+    },
+    {
+     "turn": 28,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1402
+    },
+    {
+     "turn": 29,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: filing cabinet, oak chest, tool box, oil painting, wicker basket, tin box, door, wall safe. You carry: brass key, rusty key.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1422
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1481
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1505
+    },
+    {
+     "turn": 32,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"oak chest\"}",
+     "result": "The brass key does not fit the oak chest.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1539
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: pencil.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1563
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: dead battery.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1588
+    },
+    {
+     "turn": 35,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"BRDE\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1787
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"oil painting\"}",
+     "result": "You look behind and under the oil painting. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1815
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"brass key\"}",
+     "result": "Just a brass key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 2063
+    },
+    {
+     "turn": 39,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 2083
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 2104
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "c4c07a541aa8479ca71b9ab79c1da009"
+  },
+  {
+   "seed": 12,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 10,
+   "steps_left": 5,
+   "model_calls": 40,
+   "tool_calls": 40,
+   "wasted_calls": 21,
+   "wasted_tokens": 35914,
+   "tokens": {
+    "input": 50762,
+    "output": 1021,
+    "cached": 49814
+   },
+   "seconds": 124.82,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: wall safe, medicine cabinet, door, cushion, jewelry box, filing cabinet, wicker basket, oak chest. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 551
+    },
+    {
+     "turn": 3,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 578
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 603
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 637
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 670
+    },
+    {
+     "turn": 7,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 698
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 723
+    },
+    {
+     "turn": 9,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: business card.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 752
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"business card\"}",
+     "result": "The business card has four digits on it: 9839.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 778
+    },
+    {
+     "turn": 11,
+     "tool": "enter_code",
+     "args": "{\"target\": \"medicine cabinet\", \"code\": \"9839\"}",
+     "result": "The keypad on the medicine cabinet blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 817
+    },
+    {
+     "turn": 12,
+     "tool": "enter_code",
+     "args": "{\"target\": \"jewelry box\", \"code\": \"9839\"}",
+     "result": "Beep. The jewelry box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 856
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 883
+    },
+    {
+     "turn": 14,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 910
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 937
+    },
+    {
+     "turn": 16,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: wall safe, medicine cabinet, door, cushion, jewelry box, filing cabinet, wicker basket, oak chest. You carry: nothing.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 952
+    },
+    {
+     "turn": 17,
+     "tool": "use_key",
+     "args": "{\"key\": \"\", \"target\": \"door\"}",
+     "result": "You do not carry a ''.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1007
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 1027
+    },
+    {
+     "turn": 19,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"9839\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1087
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 1151
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 1178
+    },
+    {
+     "turn": 22,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: receipt.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1207
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 2843.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1231
+    },
+    {
+     "turn": 24,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"2843\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1267
+    },
+    {
+     "turn": 25,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1360
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet keypad\"}",
+     "result": "You see no 'medicine cabinet keypad' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1394
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1460
+    },
+    {
+     "turn": 28,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"9828\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1606
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: nothing.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1634
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"door lock mechanism\"}",
+     "result": "You see no 'door lock mechanism' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1659
+    },
+    {
+     "turn": 31,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"9284\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1795
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"door frame\"}",
+     "result": "You see no 'door frame' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1933
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"door handle\"}",
+     "result": "You see no 'door handle' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1995
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"door lock\"}",
+     "result": "You see no 'door lock' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 2078
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet door\"}",
+     "result": "You see no 'medicine cabinet door' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 2159
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box interior\"}",
+     "result": "You see no 'jewelry box interior' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 2244
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 2310
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest lid\"}",
+     "result": "You see no 'oak chest lid' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 2336
+    },
+    {
+     "turn": 39,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 2400
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe again\"}",
+     "result": "You see no 'wall safe again' here. Use one of these exact names: business card, cushion, door, filing cabinet, jewelry box, medicine cabinet, oak chest, receipt, teacup, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 2421
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "0d6e1f7406d34de7b75b81cd8d5014f1"
+  },
+  {
+   "seed": 13,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 10,
+   "steps_left": 8,
+   "model_calls": 40,
+   "tool_calls": 39,
+   "wasted_calls": 22,
+   "wasted_tokens": 34135,
+   "tokens": {
+    "input": 47371,
+    "output": 545,
+    "cached": 46120
+   },
+   "seconds": 83.47,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: oak chest, door, medicine cabinet, tin box, wall calendar, wicker basket, cushion, jewelry box, suitcase. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 553
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 585
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: candle.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 613
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"candle\"}",
+     "result": "Just a candle.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 637
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 655
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 682
+    },
+    {
+     "turn": 8,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 711
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 736
+    },
+    {
+     "turn": 10,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: postcard.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 763
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 5307.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 788
+    },
+    {
+     "turn": 12,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"5307\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 825
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 854
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 880
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 913
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 939
+    },
+    {
+     "turn": 17,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 967
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 994
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"candle\"}",
+     "result": "Just a candle.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1044
+    },
+    {
+     "turn": 21,
+     "tool": "use_key",
+     "args": "{\"key\": \"\", \"target\": \"candle\"}",
+     "result": "You do not carry a ''.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1066
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: candle.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1088
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"candle\" }",
+     "result": "Just a candle.",
+     "effect": "repeat",
+     "steps_left": 8,
+     "tokens": 1113
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"flame of candle\"}",
+     "result": "You see no 'flame of candle' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1162
+    },
+    {
+     "turn": 25,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet base\"}",
+     "result": "You see no 'medicine cabinet base' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1231
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"candle holder\"}",
+     "result": "You see no 'candle holder' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1299
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall near candle\"}",
+     "result": "You see no 'wall near candle' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1366
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"door lock mechanism\"}",
+     "result": "You see no 'door lock mechanism' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1433
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box lock\"}",
+     "result": "You see no 'jewelry box lock' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1502
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase lock\"}",
+     "result": "You see no 'suitcase lock' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1571
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion padding\"}",
+     "result": "You see no 'cushion padding' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1639
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion fabric\"}",
+     "result": "You see no 'cushion fabric' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1708
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar numbers\"}",
+     "result": "You see no 'wall calendar numbers' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1776
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar dates\"}",
+     "result": "You see no 'wall calendar dates' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1843
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard back\"}",
+     "result": "You see no 'postcard back' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1910
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard front\"}",
+     "result": "You see no 'postcard front' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1977
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard text\"}",
+     "result": "You see no 'postcard text' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 2044
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase keypad\"}",
+     "result": "You see no 'suitcase keypad' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 2112
+    },
+    {
+     "turn": 39,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase digits\"}",
+     "result": "You see no 'suitcase digits' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 2180
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"door numbers\"}",
+     "result": "You see no 'door numbers' here. Use one of these exact names: candle, cushion, door, jewelry box, medicine cabinet, oak chest, postcard, suitcase, teacup, tin box, wall calendar, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 2246
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "341b6670cfe64628abe2b952e9cd3650"
+  },
+  {
+   "seed": 14,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 7,
+   "steps_left": 0,
+   "model_calls": 27,
+   "tool_calls": 27,
+   "wasted_calls": 6,
+   "wasted_tokens": 6004,
+   "tokens": {
+    "input": 23236,
+    "output": 360,
+    "cached": 22803
+   },
+   "seconds": 36.47,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, desk drawer, jewelry box, stack of books, tin box, oak chest, rug. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 547
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"desk drawer\"}",
+     "result": "The desk drawer is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 573
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"desk drawer\"}",
+     "result": "The desk drawer is open. Inside: teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 601
+    },
+    {
+     "turn": 5,
+     "tool": "take",
+     "args": "{\"item\": \"teacup\"}",
+     "result": "You take the teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 627
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 649
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 671
+    },
+    {
+     "turn": 8,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: ball of string.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 700
+    },
+    {
+     "turn": 9,
+     "tool": "take",
+     "args": "{\"item\": \"ball of string\"}",
+     "result": "You take the ball of string.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 726
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. You find: postcard.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 748
+    },
+    {
+     "turn": 11,
+     "tool": "take",
+     "args": "{\"item\": \"postcard\"}",
+     "result": "You take the postcard.",
+     "effect": "explore",
+     "steps_left": 6,
+     "tokens": 777
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 7613.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 797
+    },
+    {
+     "turn": 13,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"7613\"}",
+     "result": "The door has no keypad to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 834
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 858
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 890
+    },
+    {
+     "turn": 16,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 917
+    },
+    {
+     "turn": 17,
+     "tool": "use_key",
+     "args": "{\"key\": \"ball of string\", \"target\": \"tin box\"}",
+     "result": "The tin box has no keyhole to unlock.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 950
+    },
+    {
+     "turn": 18,
+     "tool": "examine",
+     "args": "{\"thing\": \"teacup\"}",
+     "result": "Just a teacup.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 975
+    },
+    {
+     "turn": 19,
+     "tool": "take",
+     "args": "{\"item\": \"string\"}",
+     "result": "You see no 'string' here. Use one of these exact names: ball of string, desk drawer, door, jewelry box, oak chest, postcard, rug, stack of books, teacup, tin box.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 993
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"rug\"}",
+     "result": "You look behind and under the rug. Nothing there.",
+     "effect": "explore",
+     "steps_left": 5,
+     "tokens": 1052
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 7613.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1077
+    },
+    {
+     "turn": 22,
+     "tool": "enter_code",
+     "args": "{\"target\": \"tin box\", \"code\": \"7613\"}",
+     "result": "Beep. The tin box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1116
+    },
+    {
+     "turn": 23,
+     "tool": "open",
+     "args": "{\"thing\": \"tin box\"}",
+     "result": "The tin box is open. Inside: brass key.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1143
+    },
+    {
+     "turn": 24,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 1175
+    },
+    {
+     "turn": 25,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1208
+    },
+    {
+     "turn": 26,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"door\"}",
+     "result": "Click. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1235
+    },
+    {
+     "turn": 27,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1258
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "71e9cd597f6648bc8dac2715073a17cf"
+  },
+  {
+   "seed": 15,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 7,
+   "steps_left": 0,
+   "model_calls": 15,
+   "tool_calls": 15,
+   "wasted_calls": 0,
+   "wasted_tokens": 0,
+   "tokens": {
+    "input": 10499,
+    "output": 186,
+    "cached": 10257
+   },
+   "seconds": 18.54,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: cushion, filing cabinet, stack of books, wall safe, wall calendar, desk drawer, tool box, door. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 581
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: dead battery.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 608
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 633
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 660
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"stack of books\"}",
+     "result": "You look behind and under the stack of books. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 686
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. You find: iron key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 713
+    },
+    {
+     "turn": 9,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 741
+    },
+    {
+     "turn": 10,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"tool box\"}",
+     "result": "Click. The tool box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 768
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 4,
+     "tokens": 794
+    },
+    {
+     "turn": 12,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: receipt.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 821
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 6897.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 845
+    },
+    {
+     "turn": 14,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"6897\"}",
+     "result": "Beep. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 881
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 905
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "bfb5573607674dbdad6b5f49cd1d3100"
+  },
+  {
+   "seed": 16,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 10,
+   "steps_left": 0,
+   "model_calls": 28,
+   "tool_calls": 25,
+   "wasted_calls": 5,
+   "wasted_tokens": 5282,
+   "tokens": {
+    "input": 26877,
+    "output": 481,
+    "cached": 26401
+   },
+   "seconds": 24.79,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: oak chest, wicker basket, cushion, door, flowerpot, filing cabinet, suitcase, tool box. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 575
+    },
+    {
+     "turn": 4,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: pencil.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 602
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 683
+    },
+    {
+     "turn": 7,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 10,
+     "tokens": 712
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. You find: receipt.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 738
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 3822.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 765
+    },
+    {
+     "turn": 10,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"3822\"}",
+     "result": "The door has no keypad to unlock.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 801
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 879
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"toolbox\"}",
+     "result": "You see no 'toolbox' here. Use one of these exact names: cushion, door, filing cabinet, flowerpot, oak chest, pencil, receipt, spoon, suitcase, tool box, wicker basket.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 911
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 970
+    },
+    {
+     "turn": 15,
+     "tool": "use_key",
+     "args": "{\"key\": \"none\", \"target\": \"suitcase\"}",
+     "result": "You do not carry a 'none'.",
+     "effect": "refused",
+     "steps_left": 8,
+     "tokens": 1002
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"flowerpot\"}",
+     "result": "You look behind and under the flowerpot. Nothing there.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 1024
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"pencil\"}",
+     "result": "Just a pencil.",
+     "effect": "explore",
+     "steps_left": 8,
+     "tokens": 1050
+    },
+    {
+     "turn": 19,
+     "tool": "enter_code",
+     "args": "{\"target\": \"filing cabinet\", \"code\": \"3822\"}",
+     "result": "Beep. The filing cabinet is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1168
+    },
+    {
+     "turn": 20,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: small key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1195
+    },
+    {
+     "turn": 21,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"suitcase\"}",
+     "result": "You do not carry a 'small key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 1227
+    },
+    {
+     "turn": 22,
+     "tool": "take",
+     "args": "{\"item\": \"small key\"}",
+     "result": "You take the small key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1258
+    },
+    {
+     "turn": 23,
+     "tool": "use_key",
+     "args": "{\"key\": \"small key\", \"target\": \"suitcase\"}",
+     "result": "Click. The suitcase is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1285
+    },
+    {
+     "turn": 24,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: iron key.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1310
+    },
+    {
+     "turn": 25,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'iron key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 1341
+    },
+    {
+     "turn": 26,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1372
+    },
+    {
+     "turn": 27,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "Click. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1398
+    },
+    {
+     "turn": 28,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1421
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "9d41d99349aa4283867b14d67b247b2a"
+  },
+  {
+   "seed": 17,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": true,
+   "ended": "escaped",
+   "shortest": 13,
+   "steps_left": 0,
+   "model_calls": 37,
+   "tool_calls": 37,
+   "wasted_calls": 16,
+   "wasted_tokens": 16544,
+   "tokens": {
+    "input": 38773,
+    "output": 521,
+    "cached": 38135
+   },
+   "seconds": 54.44,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: suitcase, wall safe, oak chest, jewelry box, door, medicine cabinet, oil painting, rug. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 549
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 580
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 606
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 640
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 667
+    },
+    {
+     "turn": 7,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: suitcase, wall safe, oak chest, jewelry box, door, medicine cabinet, oil painting, rug. You carry: nothing.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 690
+    },
+    {
+     "turn": 8,
+     "tool": "take",
+     "args": "{\"item\": \"oil painting\"}",
+     "result": "You cannot carry the oil painting.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 741
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"rug\"}",
+     "result": "You look behind and under the rug. You find: sticky note.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 761
+    },
+    {
+     "turn": 10,
+     "tool": "take",
+     "args": "{\"item\": \"sticky note\"}",
+     "result": "You take the sticky note.",
+     "effect": "explore",
+     "steps_left": 12,
+     "tokens": 789
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"sticky note\"}",
+     "result": "The sticky note has four digits on it: 6810.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 810
+    },
+    {
+     "turn": 12,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"6810\"}",
+     "result": "The keypad on the door blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 847
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 875
+    },
+    {
+     "turn": 14,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 903
+    },
+    {
+     "turn": 15,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 927
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 961
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 987
+    },
+    {
+     "turn": 18,
+     "tool": "take",
+     "args": "{\"item\": \"sticky note\"}",
+     "result": "You already carry the sticky note.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1013
+    },
+    {
+     "turn": 19,
+     "tool": "use_key",
+     "args": "{\"key\": \"sticky note\", \"target\": \"jewelry box\"}",
+     "result": "The sticky note does not fit the jewelry box.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1044
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"sticky note\"}",
+     "result": "The sticky note has four digits on it: 6810.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1069
+    },
+    {
+     "turn": 21,
+     "tool": "enter_code",
+     "args": "{\"target\": \"jewelry box\", \"code\": \"6810\"}",
+     "result": "The jewelry box has no keypad to unlock.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1109
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1135
+    },
+    {
+     "turn": 23,
+     "tool": "take",
+     "args": "{\"item\": \"jewelry box key\"}",
+     "result": "You see no 'jewelry box key' here. Use one of these exact names: door, jewelry box, medicine cabinet, oak chest, oil painting, rug, sticky note, suitcase, wall safe.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1163
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"sticky note\"}",
+     "result": "The sticky note has four digits on it: 6810.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1222
+    },
+    {
+     "turn": 25,
+     "tool": "enter_code",
+     "args": "{\"target\": \"oak chest\", \"code\": \"6810\"}",
+     "result": "Beep. The oak chest is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 10,
+     "tokens": 1260
+    },
+    {
+     "turn": 26,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: rusty key.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 1286
+    },
+    {
+     "turn": 27,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"wall safe\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 9,
+     "tokens": 1320
+    },
+    {
+     "turn": 28,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 1353
+    },
+    {
+     "turn": 29,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"wall safe\"}",
+     "result": "Click. The wall safe is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1382
+    },
+    {
+     "turn": 30,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: iron key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1407
+    },
+    {
+     "turn": 31,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"jewelry box\"}",
+     "result": "You do not carry a 'iron key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 1441
+    },
+    {
+     "turn": 32,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1472
+    },
+    {
+     "turn": 33,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"jewelry box\"}",
+     "result": "Click. The jewelry box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1501
+    },
+    {
+     "turn": 34,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: postcard.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1528
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 6511.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1553
+    },
+    {
+     "turn": 36,
+     "tool": "enter_code",
+     "args": "{\"target\": \"door\", \"code\": \"6511\"}",
+     "result": "Beep. The door is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 1,
+     "tokens": 1590
+    },
+    {
+     "turn": 37,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door swings open. You are out!",
+     "effect": "progress",
+     "steps_left": 0,
+     "tokens": 1614
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "645ad89ced944043a139163cc302f813"
+  },
+  {
+   "seed": 18,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 7,
+   "steps_left": 7,
+   "model_calls": 40,
+   "tool_calls": 38,
+   "wasted_calls": 23,
+   "wasted_tokens": 31721,
+   "tokens": {
+    "input": 44921,
+    "output": 563,
+    "cached": 43948
+   },
+   "seconds": 76.53,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, wall calendar, suitcase, oak chest, desk drawer, rusty key, filing cabinet, wall safe. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 551
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 577
+    },
+    {
+     "turn": 4,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 604
+    },
+    {
+     "turn": 5,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 637
+    },
+    {
+     "turn": 6,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "The rusty key does not fit the door.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 665
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 689
+    },
+    {
+     "turn": 8,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 716
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"spoon\"}",
+     "result": "Just a spoon.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 740
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 759
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 791
+    },
+    {
+     "turn": 12,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 817
+    },
+    {
+     "turn": 13,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 844
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"desk drawer\"}",
+     "result": "The desk drawer is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 869
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"desk drawer\"}",
+     "result": "The desk drawer is open. Inside: ball of string.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 897
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"ball of string\"}",
+     "result": "Just a ball of string.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 924
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 945
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"rusty key\"}",
+     "result": "Just a rusty key.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1021
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"spoon\"}",
+     "result": "Just a spoon.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1041
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1059
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"ball of string\"}",
+     "result": "Just a ball of string.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1086
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet keypad\"}",
+     "result": "You see no 'filing cabinet keypad' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1109
+    },
+    {
+     "turn": 24,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1173
+    },
+    {
+     "turn": 26,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: door, wall calendar, suitcase, oak chest, desk drawer, filing cabinet, wall safe. You carry: rusty key.",
+     "effect": "explore",
+     "steps_left": 7,
+     "tokens": 1246
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1297
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (monthly view)\"}",
+     "result": "You see no 'wall calendar (monthly view)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1328
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (year view)\"}",
+     "result": "You see no 'wall calendar (year view)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1396
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (month and year)\"}",
+     "result": "You see no 'wall calendar (month and year)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1464
+    },
+    {
+     "turn": 31,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (numbers)\"}",
+     "result": "You see no 'wall calendar (numbers)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1531
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1593
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (dates)\"}",
+     "result": "You see no 'wall calendar (dates)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1622
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1684
+    },
+    {
+     "turn": 35,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (numbers on the month)\"}",
+     "result": "You see no 'wall calendar (numbers on the month)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1716
+    },
+    {
+     "turn": 36,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1781
+    },
+    {
+     "turn": 37,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar (check numbers on the month and year)\"}",
+     "result": "You see no 'wall calendar (check numbers on the month and year)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1816
+    },
+    {
+     "turn": 38,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1884
+    },
+    {
+     "turn": 39,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet (numbers on the keypad)\"}",
+     "result": "You see no 'filing cabinet (numbers on the keypad)' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 7,
+     "tokens": 1918
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet keypad\"}",
+     "result": "You see no 'filing cabinet keypad' here. Use one of these exact names: ball of string, desk drawer, door, filing cabinet, oak chest, rusty key, spoon, suitcase, wall calendar, wall safe.",
+     "effect": "repeat",
+     "steps_left": 7,
+     "tokens": 1988
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "7d5777847e7d4da08fa231ba65268dc3"
+  },
+  {
+   "seed": 19,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 13,
+   "steps_left": 5,
+   "model_calls": 40,
+   "tool_calls": 37,
+   "wasted_calls": 17,
+   "wasted_tokens": 20184,
+   "tokens": {
+    "input": 43926,
+    "output": 610,
+    "cached": 43213
+   },
+   "seconds": 55.42,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: tool box, medicine cabinet, door, filing cabinet, jewelry box, cushion, wicker basket, wall safe. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 550
+    },
+    {
+     "turn": 3,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 575
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 602
+    },
+    {
+     "turn": 5,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 635
+    },
+    {
+     "turn": 6,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 665
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"cushion\"}",
+     "result": "You look behind and under the cushion. Nothing there.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 694
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 720
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 753
+    },
+    {
+     "turn": 10,
+     "tool": "take",
+     "args": "{\"item\": \"filing cabinet\"}",
+     "result": "You cannot carry the filing cabinet.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 781
+    },
+    {
+     "turn": 11,
+     "tool": "take",
+     "args": "{\"item\": \"jewelry box\"}",
+     "result": "You cannot carry the jewelry box.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 803
+    },
+    {
+     "turn": 12,
+     "tool": "take",
+     "args": "{\"item\": \"wall safe\"}",
+     "result": "You cannot carry the wall safe.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 823
+    },
+    {
+     "turn": 14,
+     "tool": "examine",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 892
+    },
+    {
+     "turn": 15,
+     "tool": "open",
+     "args": "{\"thing\": \"filing cabinet\"}",
+     "result": "The filing cabinet is open. Inside: postcard.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 920
+    },
+    {
+     "turn": 16,
+     "tool": "take",
+     "args": "{\"item\": \"postcard\"}",
+     "result": "You take the postcard.",
+     "effect": "explore",
+     "steps_left": 12,
+     "tokens": 944
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 9229.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 964
+    },
+    {
+     "turn": 18,
+     "tool": "enter_code",
+     "args": "{\"target\": \"medicine cabinet\", \"code\": \"9229\"}",
+     "result": "The keypad on the medicine cabinet blinks red. Wrong code.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1003
+    },
+    {
+     "turn": 19,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1033
+    },
+    {
+     "turn": 20,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1062
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1087
+    },
+    {
+     "turn": 22,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1120
+    },
+    {
+     "turn": 23,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1146
+    },
+    {
+     "turn": 24,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 11,
+     "tokens": 1173
+    },
+    {
+     "turn": 26,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1247
+    },
+    {
+     "turn": 27,
+     "tool": "examine",
+     "args": "{\"thing\": \"postcard\"}",
+     "result": "The postcard has four digits on it: 9229.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1273
+    },
+    {
+     "turn": 29,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box keyhole\"}",
+     "result": "You see no 'tool box keyhole' here. Use one of these exact names: cushion, door, filing cabinet, jewelry box, medicine cabinet, postcard, tool box, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1363
+    },
+    {
+     "turn": 30,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1421
+    },
+    {
+     "turn": 31,
+     "tool": "use_key",
+     "args": "{\"key\": \"tool box keyhole\", \"target\": \"tool box\"}",
+     "result": "You do not carry a 'tool box keyhole'.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1456
+    },
+    {
+     "turn": 32,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket keypad\"}",
+     "result": "You see no 'wicker basket keypad' here. Use one of these exact names: cushion, door, filing cabinet, jewelry box, medicine cabinet, postcard, tool box, wall safe, wicker basket.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1504
+    },
+    {
+     "turn": 33,
+     "tool": "examine",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is locked. It has a keypad for a 4-digit code.",
+     "effect": "repeat",
+     "steps_left": 11,
+     "tokens": 1564
+    },
+    {
+     "turn": 34,
+     "tool": "enter_code",
+     "args": "{\"target\": \"wicker basket\", \"code\": \"9229\"}",
+     "result": "Beep. The wicker basket is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 10,
+     "tokens": 1607
+    },
+    {
+     "turn": 35,
+     "tool": "open",
+     "args": "{\"thing\": \"wicker basket\"}",
+     "result": "The wicker basket is open. Inside: iron key.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 1635
+    },
+    {
+     "turn": 36,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"tool box\"}",
+     "result": "You do not carry a 'iron key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 9,
+     "tokens": 1668
+    },
+    {
+     "turn": 37,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 1699
+    },
+    {
+     "turn": 38,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"tool box\"}",
+     "result": "Click. The tool box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1726
+    },
+    {
+     "turn": 39,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: receipt.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1751
+    },
+    {
+     "turn": 40,
+     "tool": "examine",
+     "args": "{\"thing\": \"receipt\"}",
+     "result": "The receipt has four digits on it: 7489.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1775
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "4eb0f7f3dd934ed6a4d5ad289dffe5f8"
+  },
+  {
+   "seed": 20,
+   "trial": 1,
+   "variant": "v3",
+   "escaped": false,
+   "ended": "call limit",
+   "shortest": 13,
+   "steps_left": 2,
+   "model_calls": 40,
+   "tool_calls": 40,
+   "wasted_calls": 17,
+   "wasted_tokens": 19886,
+   "tokens": {
+    "input": 43525,
+    "output": 550,
+    "cached": 42850
+   },
+   "seconds": 50.89,
+   "steps": [
+    {
+     "turn": 1,
+     "tool": "look_around",
+     "args": "{}",
+     "result": "You are in a locked room. You see: jewelry box, medicine cabinet, oak chest, tool box, wall safe, door, wall calendar, suitcase. You carry: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 499
+    },
+    {
+     "turn": 2,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 553
+    },
+    {
+     "turn": 3,
+     "tool": "take",
+     "args": "{\"item\": \"jewelry box\"}",
+     "result": "You cannot carry the jewelry box.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 582
+    },
+    {
+     "turn": 4,
+     "tool": "examine",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 604
+    },
+    {
+     "turn": 5,
+     "tool": "open",
+     "args": "{\"thing\": \"medicine cabinet\"}",
+     "result": "The medicine cabinet is open. Inside: ball of string.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 632
+    },
+    {
+     "turn": 6,
+     "tool": "take",
+     "args": "{\"item\": \"string\"}",
+     "result": "You see no 'string' here. Use one of these exact names: ball of string, door, jewelry box, medicine cabinet, oak chest, suitcase, tool box, wall calendar, wall safe.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 656
+    },
+    {
+     "turn": 7,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is locked. It has a keypad for a 4-digit code.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 712
+    },
+    {
+     "turn": 8,
+     "tool": "examine",
+     "args": "{\"thing\": \"wall calendar\"}",
+     "result": "You look behind and under the wall calendar. Nothing there.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 744
+    },
+    {
+     "turn": 9,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 770
+    },
+    {
+     "turn": 10,
+     "tool": "examine",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 796
+    },
+    {
+     "turn": 11,
+     "tool": "examine",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is closed but not locked. You can open it.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 822
+    },
+    {
+     "turn": 12,
+     "tool": "open",
+     "args": "{\"thing\": \"suitcase\"}",
+     "result": "The suitcase is open. Inside: nothing.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 849
+    },
+    {
+     "turn": 13,
+     "tool": "examine",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 872
+    },
+    {
+     "turn": 14,
+     "tool": "use_key",
+     "args": "{\"key\": \"tool box\", \"target\": \"door\"}",
+     "result": "You do not carry a 'tool box'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 903
+    },
+    {
+     "turn": 15,
+     "tool": "take",
+     "args": "{\"item\": \"tool box\"}",
+     "result": "You cannot carry the tool box.",
+     "effect": "refused",
+     "steps_left": 13,
+     "tokens": 934
+    },
+    {
+     "turn": 16,
+     "tool": "examine",
+     "args": "{\"thing\": \"string\"}",
+     "result": "You see no 'string' here. Use one of these exact names: ball of string, door, jewelry box, medicine cabinet, oak chest, suitcase, tool box, wall calendar, wall safe.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 954
+    },
+    {
+     "turn": 17,
+     "tool": "examine",
+     "args": "{\"thing\": \"ball of string\"}",
+     "result": "Just a ball of string.",
+     "effect": "explore",
+     "steps_left": 13,
+     "tokens": 1011
+    },
+    {
+     "turn": 18,
+     "tool": "use_key",
+     "args": "{\"key\": \"tool box\", \"target\": \"oak chest\"}",
+     "result": "You do not carry a 'tool box'. It is in sight: take it first.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 1038
+    },
+    {
+     "turn": 19,
+     "tool": "take",
+     "args": "{\"item\": \"tool box\"}",
+     "result": "You cannot carry the tool box.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 1069
+    },
+    {
+     "turn": 20,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 1090
+    },
+    {
+     "turn": 21,
+     "tool": "examine",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is closed but not locked. You can open it.",
+     "effect": "repeat",
+     "steps_left": 13,
+     "tokens": 1118
+    },
+    {
+     "turn": 22,
+     "tool": "open",
+     "args": "{\"thing\": \"jewelry box\"}",
+     "result": "The jewelry box is open. Inside: brass key.",
+     "effect": "progress",
+     "steps_left": 12,
+     "tokens": 1147
+    },
+    {
+     "turn": 23,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"tool box\"}",
+     "result": "You do not carry a 'brass key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 12,
+     "tokens": 1180
+    },
+    {
+     "turn": 24,
+     "tool": "take",
+     "args": "{\"item\": \"brass key\"}",
+     "result": "You take the brass key.",
+     "effect": "progress",
+     "steps_left": 11,
+     "tokens": 1213
+    },
+    {
+     "turn": 25,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"tool box\"}",
+     "result": "The brass key does not fit the tool box.",
+     "effect": "refused",
+     "steps_left": 11,
+     "tokens": 1241
+    },
+    {
+     "turn": 26,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"oak chest\"}",
+     "result": "Click. The oak chest is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 10,
+     "tokens": 1273
+    },
+    {
+     "turn": 27,
+     "tool": "open",
+     "args": "{\"thing\": \"oak chest\"}",
+     "result": "The oak chest is open. Inside: business card.",
+     "effect": "progress",
+     "steps_left": 9,
+     "tokens": 1298
+    },
+    {
+     "turn": 28,
+     "tool": "examine",
+     "args": "{\"thing\": \"business card\"}",
+     "result": "The business card has four digits on it: 5998.",
+     "effect": "progress",
+     "steps_left": 8,
+     "tokens": 1323
+    },
+    {
+     "turn": 29,
+     "tool": "enter_code",
+     "args": "{\"target\": \"wall safe\", \"code\": \"5998\"}",
+     "result": "Beep. The wall safe is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 7,
+     "tokens": 1361
+    },
+    {
+     "turn": 30,
+     "tool": "open",
+     "args": "{\"thing\": \"wall safe\"}",
+     "result": "The wall safe is open. Inside: iron key.",
+     "effect": "progress",
+     "steps_left": 6,
+     "tokens": 1387
+    },
+    {
+     "turn": 31,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'iron key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 6,
+     "tokens": 1418
+    },
+    {
+     "turn": 32,
+     "tool": "take",
+     "args": "{\"item\": \"iron key\"}",
+     "result": "You take the iron key.",
+     "effect": "progress",
+     "steps_left": 5,
+     "tokens": 1449
+    },
+    {
+     "turn": 33,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"door\"}",
+     "result": "The iron key does not fit the door.",
+     "effect": "refused",
+     "steps_left": 5,
+     "tokens": 1475
+    },
+    {
+     "turn": 34,
+     "tool": "examine",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1498
+    },
+    {
+     "turn": 35,
+     "tool": "use_key",
+     "args": "{\"key\": \"brass key\", \"target\": \"tool box\"}",
+     "result": "The brass key does not fit the tool box.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1532
+    },
+    {
+     "turn": 36,
+     "tool": "open",
+     "args": "{\"thing\": \"door\"}",
+     "result": "The door is locked. It has a keyhole.",
+     "effect": "repeat",
+     "steps_left": 5,
+     "tokens": 1554
+    },
+    {
+     "turn": 37,
+     "tool": "use_key",
+     "args": "{\"key\": \"iron key\", \"target\": \"tool box\"}",
+     "result": "Click. The tool box is unlocked, but still closed.",
+     "effect": "progress",
+     "steps_left": 4,
+     "tokens": 1586
+    },
+    {
+     "turn": 38,
+     "tool": "open",
+     "args": "{\"thing\": \"tool box\"}",
+     "result": "The tool box is open. Inside: rusty key.",
+     "effect": "progress",
+     "steps_left": 3,
+     "tokens": 1611
+    },
+    {
+     "turn": 39,
+     "tool": "use_key",
+     "args": "{\"key\": \"rusty key\", \"target\": \"door\"}",
+     "result": "You do not carry a 'rusty key'. It is in sight: take it first.",
+     "effect": "refused",
+     "steps_left": 3,
+     "tokens": 1644
+    },
+    {
+     "turn": 40,
+     "tool": "take",
+     "args": "{\"item\": \"rusty key\"}",
+     "result": "You take the rusty key.",
+     "effect": "progress",
+     "steps_left": 2,
+     "tokens": 1677
+    }
+   ],
+   "last_reply": "",
+   "trace_id": "d437a9e18da540348a45bb60122afbe6"
+  }
+ ]
+}
