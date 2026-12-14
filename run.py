@@ -48,6 +48,7 @@ def main() -> None:
     p.add_argument("--seeds", default="1")
     p.add_argument("--variant", default="v1")
     p.add_argument("--trials", type=int, default=1, help="play every room this many times")
+    p.add_argument("--first-trial", type=int, default=1, help="number of the first trial")
     p.add_argument("--max-calls", type=int, default=40)
     p.add_argument("--save")
     p.add_argument("--show", action="store_true")
@@ -60,7 +61,7 @@ def main() -> None:
 
     runs = []
     rooms = range(int(lo), int(hi or lo) + 1)
-    for trial, seed in ((t, s) for t in range(1, a.trials + 1) for s in rooms):
+    for trial, seed in ((t, s) for t in range(a.first_trial, a.first_trial + a.trials) for s in rooms):
         r = play(seed, a.variant, trial, a.max_calls, run_id=run_id)
         runs.append(r)
         print(f"room {seed:>4}.{trial}  {'ESCAPED' if r['escaped'] else 'stuck  '}  calls {r['tool_calls']:>3} "
