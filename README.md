@@ -26,9 +26,9 @@ One room is one trace and one conversation, instrumented by hand with the Python
 [manual instrumentation guide](https://docs.sentry.io/platforms/python/agent-tracing/manual-instrumentation/).
 
 ```
-invoke_agent Locked Room            room.escaped, room.steps_left, room.wasted_tokens
+invoke_agent Locked Room            room.escaped, room.steps_left, room.llm_spend_wasted
 ├── chat mistralai/ministral-3b-2512   messages, tool definitions, input / cached / output tokens
-├── execute_tool examine               arguments, result, room.steps_left, room.effect, room.tokens_for_call
+├── execute_tool examine               arguments, result, room.steps_left, room.effect, room.llm_spend
 ├── chat ...
 └── ...
 ```
@@ -37,9 +37,13 @@ invoke_agent Locked Room            room.escaped, room.steps_left, room.wasted_t
 | --- | --- |
 | `room.steps_left` | Fewest tool calls left until the door opens, after this call |
 | `room.effect` | `progress`: closer to the door. `explore`: new information. `repeat`: an answer it already had, and nothing moved. `refused`: the room said no |
-| `room.tokens_for_call` | Tokens the model spent to ask for this call |
+| `room.llm_spend` | Tokens the model spent to ask for this call |
 
-Summing `room.tokens_for_call` by `room.effect` shows what the tokens bought.
+Summing `room.llm_spend` by `room.effect` shows what the tokens bought.
+
+It was called `room.tokens_for_call` at first. With the default data scrubbing on, that attribute never arrived in Sentry,
+and neither did `room.wasted_tokens`. After the rename the same numbers were there. The 300 games on rooms 101-130 were
+played before the rename, so their token numbers come from the saved files.
 
 **Privacy.** SDK 3.x collects more by default than 2.x did. This project turns off everything it does not need, replaces
 the hostname, and strips `process.command_args`, which SDK 3.1.0 adds to every root span even with all integrations off.
@@ -62,27 +66,27 @@ check that they do not name hidden things.
 
 ### Results
 
-First measurement, 14 December 2026, one game per room. `steps closed` is how much of the shortest path was covered.
+**30 held-out rooms (seeds 101-130), 5 games each, 14 December 2026.** The rule was written down before the run: average
+the five games of a room, count each room once, add no games, report whatever comes out. `steps closed` is how much of the
+shortest path was covered. Both versions stop after 40 **model** calls.
 
-**30 held-out rooms (seeds 101-130)**, not looked at while fixing:
-
-| variant | escaped | steps closed | quit talking | server error | call limit | wasted calls | wasted tokens | tokens | tokens per escape |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | 14/30 | 51% | 6 | 1 | 9 | 53% | 54% | 843,322 | 60,237 |
-| v4 | 16/30 | 72% | 0 | 0 | 14 | 33% | 39% | 978,395 | 61,149 |
-
-Room by room, v4 against v1:
+| variant | escaped | quit talking | server error | call limit | tool calls | wasted calls | wasted tokens | tokens per escape |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | 85/150 | 12 | 9 | 44 | 5,852 | 56% | 53% | 52,737 |
+| v4 | 86/150 | 0 | 0 | 64 | 4,684 | 35% | 43% | 56,217 |
 
 ```
-escaped: better in 6 rooms, worse in 4, same in 20; p = 0.754
-steps left: better in 12 rooms, worse in 6, same in 12; p = 0.238
-share of wasted calls: better in 18 rooms, worse in 10, same in 2; p = 0.185
+escaped: better in 9 rooms, worse in 10, same in 11; p = 1.000
+steps left: better in 14 rooms, worse in 11, same in 5; p = 0.690
+share of wasted calls: better in 20 rooms, worse in 10, same in 0; p = 0.099
 ```
 
-In this sample v4 had no early stops and no server errors, got closer to the door, and wasted a smaller share of its
-calls. But with one game per room **none of these differences is clear of luck**, and v4 does not escape measurably more often.
-More games per room are needed before any claim of improvement. v2 and v3 have not been measured on these rooms yet.
+**The fixes removed every crash and every early stop, and the agent does not escape more often.** An earlier run with one
+game per room looked better for v4 (16 against 14). It was luck.
 
+Looking at the traces afterwards showed one reason the two versions are hard to compare. v1 may ask for many tools in one
+reply, so 40 model calls bought it up to 216 tool calls in one game. v4 makes one call per reply and can never make more
+than 40. 10 of the 85 escapes of v1 needed more than 40 tool calls.
 **20 development rooms (seeds 1-20)**, the ones the fixes were made on, so these numbers flatter the fixes:
 
 | variant | escaped | steps closed | quit talking | server error | call limit | wasted calls | wasted tokens | tokens | tokens per escape |
