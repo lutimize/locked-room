@@ -78,7 +78,16 @@ def test_a_stuck_run_is_an_error_and_says_how_far_the_door_was(sentry):
     assert agent["status"] == "error" and agent["attributes"]["room.steps_left"] == 7
     effects = [t["attributes"]["room.effect"] for t in by_op(sentry, "execute_tool")]
     assert sorted(effects) == ["explore", "repeat", "repeat"]
-    assert agent["attributes"]["room.wasted_tokens"] == 220
+    assert agent["attributes"]["room.llm_spend_wasted"] == 220
+
+
+def test_no_attribute_name_looks_like_a_secret_to_sentry(sentry):
+    """Sentry's default data scrubber dropped `room.tokens_for_call`: 'token' in a custom name looks like a credential."""
+    play(1, chat=scripted(solve(make_room(1))))
+    tracing.flush()
+    ours = {k for s in sentry.spans for k in s["attributes"] if k.startswith("room.")}
+    assert "room.llm_spend" in ours
+    assert not [k for k in ours if any(w in k for w in ("token", "secret", "passw", "auth", "key", "credential", "session"))]
 
 
 def test_a_model_server_error_lands_on_the_chat_span(sentry):

@@ -156,8 +156,8 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
                         "room.steps_left_before": before,
                         "room.steps_left": after,
                         "room.effect": effect,
-                        # tokens the model spent to ask for this call; several calls in one reply share the bill
-                        "room.tokens_for_call": spent // len(calls),
+                        # tokens spent to ask for this call (calls in one reply share the bill). Not called 'tokens': Sentry scrubs that
+                        "room.llm_spend": spent // len(calls),
                     })
                 steps.append({"turn": turn, "tool": name, "args": raw, "result": answer, "effect": effect,
                               "steps_left": after, "tokens": spent // len(calls)})
@@ -185,7 +185,7 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
                 {"type": "text", "content": last_reply or f"({ended})"}]}]),
             "room.escaped": state.escaped, "room.ended": ended, "room.steps_left": result["steps_left"],
             "room.tool_calls": len(steps), "room.wasted_calls": len(wasted),
-            "room.wasted_tokens": result["wasted_tokens"],
+            "room.llm_spend_wasted": result["wasted_tokens"],
         })
         if not state.escaped:
             tracing.fail(agent, "not_escaped", f"{ended}, {result['steps_left']} steps from the door")
