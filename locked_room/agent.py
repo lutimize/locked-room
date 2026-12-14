@@ -94,7 +94,7 @@ def effect_of(before: State, out: Outcome, steps_before: int, steps_after: int, 
 
 
 def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, chat=model.chat,
-         run_id: str = "local") -> dict:
+         run_id: str = "local", max_steps: int | None = None) -> dict:
     room, state = make_room(seed), State()
     fixes = VARIANTS[variant]
     best = distance(room, state)
@@ -164,10 +164,12 @@ def play(seed: int, variant: str = "v1", trial: int = 1, max_calls: int = 40, ch
                 heard.add(out.text)
                 state = out.state
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": answer})
-                if state.escaped:
+                if state.escaped or len(steps) == max_steps:
                     break
             if state.escaped:
                 ended = "escaped"
+                break
+            if len(steps) == max_steps:
                 break
 
         wasted = [s for s in steps if s["effect"] in ("repeat", "refused")]

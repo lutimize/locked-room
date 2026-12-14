@@ -89,3 +89,12 @@ def test_notebook_does_not_reveal_which_containers_are_locked():
     look = ("look_around", {})
     told = play(1, "v4", max_calls=2, chat=scripted([look, look]))["steps"][1]["result"]
     assert all(f"open the {name}" in told for name in locked)
+
+
+def test_tool_call_budget_counts_every_call_in_a_reply():
+    """v1 may ask for many calls at once, so a limit on model calls alone gives it more moves than v4."""
+    many = {"message": {"role": "assistant", "content": "", "tool_calls": [
+        {"id": f"c{i}", "type": "function", "function": {"name": "look_around", "arguments": "{}"}} for i in range(5)]},
+        "usage": {"input": 10, "output": 5, "cached": 0}, "model": "fake", "finish_reason": "tool_calls"}
+    r = play(1, "v1", max_calls=9, max_steps=7, chat=lambda *a, **k: json.loads(json.dumps(many)))
+    assert (r["tool_calls"], r["model_calls"], r["ended"]) == (7, 2, "call limit")
