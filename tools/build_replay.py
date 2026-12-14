@@ -61,9 +61,9 @@ def replay(run: dict) -> dict:
             "said": "" if run["escaped"] else run["last_reply"][:400], "steps": steps}
 
 
-def build(paths: list) -> str:
+def build(paths: list, trial: int = 1) -> str:
     runs = [replay(r) for p in paths for r in json.loads(pathlib.Path(p).read_text(encoding="utf-8"))["runs"]
-            if r["trial"] == 1]
+            if r["trial"] == trial]
     data = json.dumps(runs, separators=(",", ":"), ensure_ascii=False)
     for c in "<>&":  # safe inside a script element
         data = data.replace(c, f"\\u{ord(c):04x}")
@@ -73,9 +73,10 @@ def build(paths: list) -> str:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("results", nargs="+")
+    ap.add_argument("--trial", type=int, default=1, help="which game of each room to show")
     ap.add_argument("--out", default=str(ROOT / "docs" / "index.html"))
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(build(a.results), encoding="utf-8", newline="\n")
+    out.write_text(build(a.results, a.trial), encoding="utf-8", newline="\n")
     print(f"{out}  {out.stat().st_size / 1024:.0f} KB")

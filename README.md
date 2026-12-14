@@ -140,10 +140,11 @@ python run.py --seeds 101-130 --variant v4 --save results/v4.json
 python compare.py results/v1.json results/v4.json
 ```
 
-[docs/index.html](docs/index.html) replays the development rooms call by call. Open it in a browser, or rebuild it:
+[docs/index.html](docs/index.html) replays game 2 of 5 of the second experiment, call by call: 30 rooms, both versions. The
+game was picked because room 215 in it is the example in the post. Open the file in a browser, or rebuild it:
 
 ```bash
-python tools/build_replay.py results/dev_v1.json results/dev_v2.json results/dev_v3.json results/dev_v4.json
+python tools/build_replay.py results/budget/v1_t2.json results/budget/v4_t2.json --trial 2
 ```
 
 Tracing is off until `SENTRY_DSN` is set, in the environment or in a local `.env` file (see `.env.example`). The agent
