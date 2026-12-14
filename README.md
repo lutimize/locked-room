@@ -87,6 +87,30 @@ game per room looked better for v4 (16 against 14). It was luck.
 Looking at the traces afterwards showed one reason the two versions are hard to compare. v1 may ask for many tools in one
 reply, so 40 model calls bought it up to 216 tool calls in one game. v4 makes one call per reply and can never make more
 than 40. 10 of the 85 escapes of v1 needed more than 40 tool calls.
+
+**The same number of moves for both: 30 new rooms (seeds 201-230), 5 games each, same day.** Because of that, a second
+experiment was planned, again with its rule written down before the run: both versions stop after 60 tool calls (and 60
+model calls), no room was used before, and the result is shown next to the first one whatever it is.
+
+| variant | escaped | steps closed | quit talking | server error | call limit | tool calls | wasted calls | wasted tokens | tokens | tokens per escape |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | 64/150 | 49% | 25 | 2 | 59 | 5,882 | 57% | 57% | 4,912,158 | 76,752 |
+| v4 | **119/150** | 89% | 0 | 0 | 31 | 5,718 | 39% | 50% | 7,004,140 | 58,858 |
+
+```
+escaped: better in 20 rooms, worse in 4, same in 6; p = 0.002
+steps left: better in 21 rooms, worse in 7, same in 2; p = 0.013
+share of wasted calls: better in 20 rooms, worse in 10, same in 0; p = 0.099
+```
+
+**With the same number of moves, the fixed agent escapes almost twice as often.** v1 never opened 6 of the 30 rooms. v4
+opened every room at least once. It is not free: v4 used 43% more tokens in total, because it asks the model again after
+every single call. Per escape it used 23% fewer.
+
+The two experiments answer different questions. With a limit on model calls, sending many tool calls in one reply is an
+advantage and it hides the fixes. With a limit on moves, the fixes show. The second question came up only after the first
+result was known, and the p-values are not corrected for testing three measures.
+
 **20 development rooms (seeds 1-20)**, the ones the fixes were made on, so these numbers flatter the fixes:
 
 | variant | escaped | steps closed | quit talking | server error | call limit | wasted calls | wasted tokens | tokens | tokens per escape |
